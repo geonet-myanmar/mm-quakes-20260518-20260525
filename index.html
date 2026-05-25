@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive seismotectonic visualization of recent earthquakes in Myanmar (May 18–23, 2026) in relation to major tectonic fault lines. Data sourced from the Thai Meteorological Department.">
+    <meta name="keywords" content="Myanmar, Earthquake, Tectonics, Leaflet, Interactive Map, Seismology, TMD, Fault Lines">
+    <meta name="author" content="Antigravity Seismology Project">
+    <title>Myanmar Seismotectonic Visualization Portal | May 18–23, 2026</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Leaflet.js Mapping Library CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Core Application CSS Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Sidebar Panel Overlay (Glassmorphism Dashboard) -->
+        <aside id="sidebar" role="complementary" aria-label="Seismotectonic Dashboard">
+            <header class="brand-header">
+                <div class="logo-wrapper">
+                    <i class="fa-solid fa-earth-asia globe-icon animate-pulse"></i>
+                    <h1 id="main-title">Myanmar Seismotectonic <span class="glowing-text">Portal</span></h1>
+                </div>
+                <p class="brand-subtitle">Seismic Hazard Monitoring & Fault Correlation</p>
+                <div class="header-divider"></div>
+            </header>
+
+            <main class="sidebar-scrollable-content">
+                <!-- Statistics Section -->
+                <section class="dashboard-section" id="stats-section">
+                    <h2 class="section-title"><i class="fa-solid fa-chart-simple icon-accent"></i> Seismic Summary</h2>
+                    <p class="section-desc">Events occurring between May 18 and May 23, 2026</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card" id="stat-count">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Total Events</span>
+                        </div>
+                        <div class="stat-card" id="stat-max-mag">
+                            <span class="stat-value glowing-crimson">5.3</span>
+                            <span class="stat-label">Max Magnitude</span>
+                        </div>
+                        <div class="stat-card" id="stat-avg-depth">
+                            <span class="stat-value">9.2 <span class="stat-unit">km</span></span>
+                            <span class="stat-label">Avg Depth</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Layer and Filter Controls -->
+                <section class="dashboard-section" id="controls-section">
+                    <h2 class="section-title"><i class="fa-solid fa-sliders icon-accent"></i> Filters & Controls</h2>
+                    
+                    <!-- Magnitude Filter Selector -->
+                    <div class="filter-group">
+                        <label class="filter-label">Filter by Magnitude</label>
+                        <div class="mag-selector-buttons" role="group" aria-label="Magnitude Range Filter">
+                            <button class="mag-btn active" id="mag-btn-all" data-mag="all">All</button>
+                            <button class="mag-btn" id="mag-btn-minor" data-mag="minor">Minor &lt; 3.0</button>
+                            <button class="mag-btn" id="mag-btn-moderate" data-mag="moderate">Mod 3.0–4.5</button>
+                            <button class="mag-btn" id="mag-btn-major" data-mag="major">Sig &gt; 4.5</button>
+                        </div>
+                    </div>
+
+                    <!-- Custom Layer Toggles -->
+                    <div class="filter-group">
+                        <label class="filter-label">Interactive Layers</label>
+                        <div class="layer-toggle-list">
+                            <div class="custom-switch-wrapper">
+                                <span class="layer-name"><i class="fa-solid fa-burst icon-bullet icon-red"></i> Earthquake Episenters</span>
+                                <label class="custom-switch" for="toggle-earthquakes">
+                                    <input type="checkbox" id="toggle-earthquakes" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="custom-switch-wrapper">
+                                <span class="layer-name"><i class="fa-solid fa-route icon-bullet icon-gold"></i> Tectonic Fault Lines (2011)</span>
+                                <label class="custom-switch" for="toggle-faults">
+                                    <input type="checkbox" id="toggle-faults" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- High-Impact Featured Event -->
+                <section class="dashboard-section" id="featured-section">
+                    <h2 class="section-title"><i class="fa-solid fa-circle-exclamation icon-accent icon-red-pulse"></i> Featured Seismic Event</h2>
+                    <div class="featured-card">
+                        <div class="featured-header">
+                            <span class="featured-mag-badge">M 5.3</span>
+                            <div class="featured-title-text">
+                                <h3>Significant Gulf of Martaban Event</h3>
+                                <p class="featured-time">2026-05-18 09:05:23 (Local)</p>
+                            </div>
+                        </div>
+                        <p class="featured-desc">
+                            A strong magnitude 5.3 earthquake struck the offshore region of Southern Myanmar. Tremors were felt extensively across lower Myanmar and in high-rise buildings in Bangkok, Thailand (~500 km away).
+                        </p>
+                        <button class="featured-action-btn" id="btn-focus-featured">
+                            <i class="fa-solid fa-crosshairs"></i> Center & Highlight on Map
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Interactive Scrollable Event List -->
+                <section class="dashboard-section" id="list-section">
+                    <h2 class="section-title"><i class="fa-solid fa-list-ul icon-accent"></i> Earthquake Events</h2>
+                    <p class="section-desc">Click any event to locate and view details</p>
+                    <div id="event-list" class="styled-scrollable" role="list">
+                        <!-- Dynamic event items will be generated by app.js -->
+                        <div class="loading-placeholder">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i> Loading seismic catalog...
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Sidebar Footer -->
+            <footer class="sidebar-footer">
+                <p>Data Source: <a href="https://earthquake.tmd.go.th/" target="_blank" rel="noopener noreferrer">Thai Meteorological Dept (TMD) <i class="fa-solid fa-arrow-up-right-from-square mini-icon"></i></a></p>
+                <p class="copyright">&copy; 2026 Antigravity Seismotectonic Labs</p>
+            </footer>
+        </aside>
+
+        <!-- Leaflet Map Container -->
+        <div id="map" aria-label="Interactive Map Area"></div>
+        
+        <!-- Legend Panel (Bottom Right) Overlay -->
+        <div id="map-legend" class="glass-panel" role="region" aria-label="Map Legend">
+            <h3 class="legend-title">Seismotectonic Legend</h3>
+            <div class="legend-category">
+                <span class="legend-cat-title">Magnitudes (Circle Size)</span>
+                <div class="legend-scale-mag">
+                    <div class="mag-scale-item"><span class="circle-sample sm"></span> M &lt; 3.0</div>
+                    <div class="mag-scale-item"><span class="circle-sample md"></span> M 3.0 - 4.5</div>
+                    <div class="mag-scale-item"><span class="circle-sample lg"></span> M &gt; 4.5</div>
+                </div>
+            </div>
+            <div class="legend-category">
+                <span class="legend-cat-title">Focal Depths (Colors)</span>
+                <div class="legend-scale-depth">
+                    <div class="depth-color-item"><span class="color-sample depth-shallow"></span> Shallow (0–5 km)</div>
+                    <div class="depth-color-item"><span class="color-sample depth-med"></span> Intermediate (5–15 km)</div>
+                </div>
+            </div>
+            <div class="legend-category">
+                <span class="legend-cat-title">Tectonic Background</span>
+                <div class="legend-scale-tectonics">
+                    <div class="tect-line-item"><span class="line-sample fault"></span> Tectonic Lineament / Fault Line</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Sidebar Toggle -->
+        <button id="mobile-toggle" aria-label="Toggle Navigation Sidebar" class="glass-circle-btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Leaflet.js Mapping Library JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Core Application Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
